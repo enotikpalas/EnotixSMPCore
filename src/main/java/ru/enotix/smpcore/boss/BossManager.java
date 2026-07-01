@@ -2,6 +2,7 @@ package ru.enotix.smpcore.boss;
 
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.block.Biome;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
@@ -72,7 +73,7 @@ public class BossManager implements Listener {
 
         bossMob = (ElderGuardian) spawnLocation.getWorld().spawnEntity(spawnLocation, EntityType.ELDER_GUARDIAN);
         bossMob.setRemoveWhenFarAway(false);
-        bossMob.getAttribute(Attribute.MAX_HEALTH).setBaseValue(600.0);
+        bossMob.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(600.0);
         bossMob.setHealth(600.0);
         bossMob.setCustomNameVisible(true);
         bossMob.setCustomName(ChatColor.BLUE + "" + ChatColor.BOLD + "Хранитель");
@@ -156,7 +157,7 @@ public class BossManager implements Listener {
         bossBar.setTitle(ChatColor.BLUE + "" + ChatColor.BOLD + "Охота на хранителя [" +
             coords + "] [" + timeStr + "]");
 
-        double progress = bossMob.getHealth() / bossMob.getAttribute(Attribute.MAX_HEALTH).getValue();
+        double progress = bossMob.getHealth() / bossMob.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
         if (progress < 0) progress = 0;
         bossBar.setProgress(Math.max(0, Math.min(1, progress)));
     }

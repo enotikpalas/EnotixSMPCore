@@ -1,0 +1,32 @@
+name: EnotixSMPCore
+version: 1.0.0
+main: ru.enotix.smpcore.EnotixSMPCore
+api-version: 1.21
+description: Босс-ивенты, дуэли и баунти-хант
+author: Enotix
+
+commands:
+  event:
+    description: Управление ивентами (админ)
+    usage: /event <start|despawn> <oxota>
+    permission: enotix.admin
+  oxota:
+    description: Время до следующей охоты
+    usage: /oxota delay
+  duel:
+    description: Вызвать игрока на дуэль
+    usage: /duel <игрок> <ставка>
+  bountylist:
+    description: Список баунти
+    usage: /bountylist
+  bounty:
+    description: Назначить награду за игрока
+    usage: /bounty <игрок> <ставка>
+
+permissions:
+  enotix.admin:
+    description: Админ-доступ
+    default: op
+  enotix.player:
+    description: Доступ игрока
+    default: true
